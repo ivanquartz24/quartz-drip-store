@@ -1,41 +1,58 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quartz Drip Store</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUARTZ DRIP</title>
 <style>
-body{font-family:Arial;margin:0;background:#0b1220;color:#fff}
-header{padding:20px;text-align:center;background:#111827}
-.sub{color:#94a3b8}.grid{display:grid;grid-template-columns:1fr;gap:14px;padding:14px}
-.card{background:#111827;border-radius:16px;padding:18px}
-.emoji{font-size:64px;text-align:center}
-.price{color:#22c55e;font-size:22px;font-weight:bold}
-.colors,.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-button{padding:10px 13px;border:2px solid #334155;border-radius:20px;background:#1f2937;color:#fff}
-button.sel{border-color:#f59e0b;background:#f59e0b;color:#000;font-weight:bold}
-.status{font-weight:bold;min-height:22px}
-.ok{color:#22c55e}.no{color:#ef4444}
-.order{display:block;text-align:center;background:#22c55e;color:#000;font-weight:bold;padding:13px;border-radius:11px;text-decoration:none}
-.order.off{background:#475569;pointer-events:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff;color:#111}
+.top{background:#111;color:#fff;text-align:center;padding:9px;font-size:12px;letter-spacing:2px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5%}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}
+.links{font-size:13px;font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.hero-text{padding:70px 8%;display:flex;flex-direction:column;justify-content:center}
+.small{letter-spacing:4px;font-size:12px;color:#777}
+h1{font-size:64px;line-height:.95;margin:18px 0}
+.hero p{color:#555;line-height:1.6;max-width:420px}
+.btn{display:inline-block;background:#111;color:#fff;padding:15px 28px;text-decoration:none;font-weight:800;margin-top:25px;width:max-content}
+.hero img{width:100%;height:100%;object-fit:cover}
+section{padding:55px 5%}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
+h2{font-size:34px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{position:relative;height:260px;overflow:hidden;background:#eee}
+.cat img,.card img{width:100%;height:100%;object-fit:cover}
+.cat span{position:absolute;left:14px;bottom:14px;background:#fff;padding:9px 14px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card img{height:300px}
+.card h3{margin:12px 0 5px;font-size:16px}
+.price{font-weight:900}.old{color:#999;text-decoration:line-through;font-weight:400;margin-left:6px}
+.colors{color:#666;font-size:13px;margin-top:5px}
+.banner{display:grid;grid-template-columns:1fr 1fr;background:#111;color:#fff}
+.banner img{width:100%;height:420px;object-fit:cover}
+.banner div{padding:60px 8%}.banner p{color:#ccc;line-height:1.7;margin-top:15px}
+footer{padding:35px 5%;display:flex;justify-content:space-between;border-top:1px solid #ddd;font-size:13px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:900}
+@media(max-width:800px){.links{display:none}h1{font-size:44px}.hero,.banner{grid-template-columns:1fr}.hero img{height:420px}.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.card img{height:220px}}
 </style></head><body>
-<header><h1>Quartz Drip Store</h1>
-<p class="sub">Sneakers • Clothes • Accessories<br>Delivery in Mombasa</p></header>
-<div class="grid" id="grid"></div>
-<script>
-const phone="254700000000";
-const products=[
-{name:"Nike Air Force 1",emoji:"👟",price:2000,sizes:[38,39,40,41,42,43,44,45],colors:{White:true,Black:true,Red:false,Blue:false}},
-{name:"Timberland",emoji:"🥾",price:4500,sizes:[40,41,42,43,44,45,46],colors:{Blue:true,Red:true,Brown:true,Black:true,White:true,Green:false}}
-];
-let chosen=products.map(p=>({color:Object.keys(p.colors).find(c=>p.colors[c]),size:p.sizes[0]}));
-function draw(){
- document.getElementById("grid").innerHTML=products.map((p,i)=>{
-  let c=chosen[i].color,s=chosen[i].size,avail=p.colors[c];
-  let msg=encodeURIComponent(`Hi Quartz Drip, I want ${p.name}, Color: ${c}, Size: ${s}, KES ${p.price}`);
-  return `<div class="card"><div class="emoji">${p.emoji}</div><h2>${p.name}</h2><p class="price">KES ${p.price.toLocaleString()}</p><b>Choose color:</b><div class="colors">${Object.keys(p.colors).map(col=>`<button class="${col==c?'sel':''}" onclick="pickColor(${i},'${col}')">${col}</button>`).join("")}</div><p class="status ${avail?'ok':'no'}">${avail?'✅ '+c+' Available':'❌ '+c+' Not Available'}</p><b>Choose size:</b><div class="sizes">${p.sizes.map(sz=>`<button class="${sz==s?'sel':''}" onclick="pickSize(${i},${sz})">${sz}</button>`).join("")}</div><a class="order ${avail?'':'off'}" target="_blank" href="https://wa.me/${phone}?text=${msg}">${avail?'Order on WhatsApp':'Not Available'}</a></div>`;
- }).join("");
-}
-function pickColor(i,c){chosen[i].color=c;draw();}
-function pickSize(i,s){chosen[i].size=s;draw();}
-draw();
-</script></body></html>
+<div class="top">FREE DELIVERY IN MOMBASA • PAY ON DELIVERY</div>
+<nav><div class="logo">QUARTZ DRIP</div><div class="links">HOME &nbsp; SHOP &nbsp; HOODIES &nbsp; SHOES &nbsp; ACCESSORIES</div><div>🛒</div></nav>
+<div class="hero"><div class="hero-text"><div class="small">NEW COLLECTION</div><h1>BUILT FOR<br>THE STREETS.</h1><p>Premium streetwear, shoes and accessories made to stand out. Clean fits, heavy quality, real drip.</p><a class="btn" href="#shop">SHOP NOW →</a></div>
+<img src="a3e7b7c0025ad2d0fe7048ab90e60a39.jpg"></div>
+<section><div class="head"><h2>Shop By Category</h2><b>View All →</b></div><div class="cats">
+<div class="cat"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><span>HOODIES</span></div>
+<div class="cat"><img src="c63539c2b8601c2ce65e003ef7641542.jpg"><span>T-SHIRTS</span></div>
+<div class="cat"><img src="e510fb91741a211f856f23ac89d3dc48.jpg"><span>PANTS</span></div>
+<div class="cat"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><span>SHOES</span></div>
+<div class="cat"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><span>ACCESSORIES</span></div>
+</div></section>
+<section id="shop"><div class="head"><h2>Latest Drops 🔥</h2><b>View All →</b></div><div class="grid">
+<div class="card"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><h3>Supreme Hoodie Black</h3><div class="price">KSh 2,500<span class="old">KSh 3,200</span></div><div class="colors">Black • M L XL</div></div>
+<div class="card"><img src="c63539c2b8601c2ce65e003ef7641542.jpg"><h3>Supreme Tee White</h3><div class="price">KSh 1,200<span class="old">KSh 1,600</span></div><div class="colors">White • M L XL</div></div>
+<div class="card"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><h3>Timberland Black</h3><div class="price">KSh 4,500<span class="old">KSh 5,500</span></div><div class="colors">Black • 40-45</div></div>
+<div class="card"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><h3>NY / LA Caps</h3><div class="price">KSh 800<span class="old">KSh 1,200</span></div><div class="colors">Blue • Red • Green</div></div>
+</div></section>
+<div class="banner"><img src="a3e7b7c0025ad2d0fe7048ab90e60a39.jpg"><div><div class="small">QUARTZ DRIP</div><h2 style="margin-top:15px">More Than<br>Just Clothes.</h2><p>It's confidence. It's identity. It's how you move. Join the movement and wear your story.</p><a class="btn" style="background:#fff;color:#111" href="#shop">EXPLORE →</a></div></div>
+<footer><b>QUARTZ DRIP</b><span>Mombasa, Kenya • WhatsApp to Order</span></footer>
+<a class="wa" href="https://wa.me/">WhatsApp Order</a>
+</body></html>
