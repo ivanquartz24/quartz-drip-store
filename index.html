@@ -49,11 +49,13 @@ h2{font-size:32px}.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14p
 .cat{position:relative;height:260px;overflow:hidden;cursor:pointer}.cat img{width:100%;height:100%;object-fit:cover}
 .cat span{position:absolute;left:14px;bottom:14px;background:#fff;padding:9px 14px;font-weight:900}
 .tools{display:flex;justify-content:space-between;margin-bottom:18px}.tools select{padding:10px;border:1px solid #ddd;border-radius:8px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}.card{position:relative}
-.slider{position:relative;overflow:hidden;background:#f5f5f5}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.card{position:relative;min-width:0;overflow:hidden}
+#grid .card:not(.dbcard){display:none!important}
+.slider{position:relative;overflow:hidden;background:#f5f5f5;width:100%}
+.slides{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
-.slides img{min-width:100%;height:300px;object-fit:cover;scroll-snap-align:start}
+.slides img{width:100%;flex:0 0 100%;min-width:0;height:300px;object-fit:cover;scroll-snap-align:start}
 .slideBtn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;font-weight:900;cursor:pointer;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .prevBtn{left:8px}.nextBtn{right:8px}
 .slideDots{position:absolute;bottom:10px;left:0;right:0;text-align:center;z-index:3}
@@ -66,11 +68,8 @@ h2{font-size:32px}.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14p
 .colors{color:#666;font-size:13px;margin-top:5px}
 .opts{margin-top:8px;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden}
 .optHead{width:100%;background:#fff;border:0;padding:11px 12px;display:flex;justify-content:space-between;font-weight:900;font-size:13px;letter-spacing:1px;cursor:pointer;text-align:left}
-.optHead span{color:#c9a227}
-.optPanel{display:none;padding:0 10px 10px}
-.opts.open .optPanel{display:block}
-.opts.open .arrow{transform:rotate(180deg)}
-.arrow{transition:.2s}
+.optHead span{color:#c9a227}.optPanel{display:none;padding:0 10px 10px}
+.opts.open .optPanel{display:block}.opts.open .arrow{transform:rotate(180deg)}.arrow{transition:.2s}
 .opt{border:1px solid #ccc;background:#fff;padding:8px 11px;border-radius:20px;margin:6px 5px 0 0;font-weight:800;cursor:pointer;font-size:13px}
 .opt.sel{background:#111;color:#fff;border-color:#111}
 #empty{display:none;text-align:center;padding:40px;color:#777;font-weight:700}
@@ -92,14 +91,20 @@ footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-d
 .arow img{width:62px;height:62px;object-fit:cover;border-radius:9px}
 .arow div{flex:1}.del{background:#b00020;color:#fff;border:0;padding:11px 12px;border-radius:9px;font-weight:900;cursor:pointer}
 .edit{background:#111;color:#fff;border:0;padding:11px 12px;border-radius:9px;font-weight:900;cursor:pointer;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.stat{background:#111;color:#fff;border-radius:14px;padding:18px;text-align:center}
+.stat b{font-size:30px;color:#c9a227;display:block}.stat span{font-size:13px;font-weight:800;letter-spacing:1px}
+.order{background:#f7f7f7;border:1px solid #eee;border-radius:12px;padding:14px;margin:10px 0;line-height:1.6}
+.order .status{background:#e60023;color:#fff;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:900}
+.order .status.done{background:#128C4A}
+.doneBtn{background:#128C4A;color:#fff;border:0;padding:10px 14px;border-radius:9px;font-weight:900;cursor:pointer;margin-top:8px}
 @media(max-width:800px){h1{font-size:44px}.hero,.banner{grid-template-columns:1fr}.hero img{height:420px}.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.slides img{height:220px}footer{grid-template-columns:1fr}.ad h3{font-size:23px}}
-.card{min-width:0!important;overflow:hidden}
-.slider,.slides{width:100%!important}
-.slides img{width:100%!important;flex:0 0 100%!important;min-width:0!important} #grid .card:not(.dbcard){display:none!important} #grid .card:not(.dbcard){display:none!important} </style></head><body>
+</style></head><body>
 <div class="top">LIMITED STOCK · CALL / WHATSAPP 0720 988 228</div>
 <div class="overlay" id="ov" onclick="closeAll()"></div>
 <div class="drawer" id="drawer"><button class="icon" style="float:right" onclick="closeAll()">✕</button><h3>Shop</h3>
 <a onclick="filterCat('baggy-jeans','Baggy Jeans')">Baggy Jeans</a>
+<a onclick="filterCat('bags','Bags')">Bags</a>
 <a onclick="filterCat('caps','Caps')">Caps</a>
 <a onclick="filterCat('crop-tees','Crop Tees')">Crop Tees</a>
 <a onclick="filterCat('cuban-shirts','Cuban Shirts')">Cuban Shirts</a>
@@ -110,7 +115,7 @@ footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-d
 <a onclick="filterCat('shoes','Shoes')">Shoes</a>
 <a onclick="filterCat('sweatpants','Sweatpants')">Sweatpants</a>
 <a onclick="filterCat('t-shirts','T-Shirts')">T-Shirts</a>
-<a onclick="filterCat('accessories','Accessories')">Accessories</a> <a onclick="filterCat('bags','Bags')">Bags</a>
+<a onclick="filterCat('accessories','Accessories')">Accessories</a>
 <a onclick="filterCat('all','Shop All')"><b>Shop All</b></a></div>
 <div class="cartdrawer" id="cartDrawer"><button class="icon" style="float:right" onclick="closeAll()">✕</button><h3 style="font-size:22px">YOUR CART</h3>
 <div id="cartItems"><p style="padding:20px 0;color:#777">Cart is empty. Click 🛒 on items you want.</p></div>
@@ -137,17 +142,29 @@ footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-d
 <input id="aemail" type="email" placeholder="Admin email">
 <input id="apass" type="password" placeholder="Admin password">
 <button class="gold" onclick="login()">LOGIN</button></div>
-<div class="box" id="uploadBox" style="display:none">
+<div id="uploadBox" style="display:none">
+<div class="box"><h3>📊 Dashboard</h3>
+<div class="stats">
+<div class="stat"><b id="visitsToday">0</b><span>VISITS TODAY</span></div>
+<div class="stat"><b id="visitsTotal">0</b><span>TOTAL VISITS</span></div>
+<div class="stat"><b id="clicksTotal">0</b><span>TOTAL CLICKS</span></div>
+<div class="stat"><b id="ordersTotal">0</b><span>TOTAL ORDERS</span></div>
+</div>
+<button class="gold" style="background:#111" onclick="loadDashboard()">REFRESH STATS</button>
+<h3 style="margin-top:22px">🧾 Orders</h3><div id="ordersList"><p>No orders yet</p></div>
+</div>
+<div class="box">
 <input id="pname" placeholder="Product name">
 <input id="pprice" type="number" placeholder="Price KSh">
 <input id="pold" type="number" placeholder="Old price KSh (optional)">
 <select id="pcat" onchange="autoSizes()">
-<option value="baggy-jeans">Baggy Jeans</option><option value="caps">Caps</option>
-<option value="crop-tees">Crop Tees</option><option value="cuban-shirts">Cuban Shirts</option>
-<option value="football-jerseys">Football Jerseys</option><option value="hoodies">Hoodies</option>
-<option value="jorts">Jorts</option><option value="pants">Pants</option>
-<option value="shoes">Shoes</option><option value="sweatpants">Sweatpants</option>
-<option value="t-shirts">T-Shirts</option><option value="accessories">Accessories</option> <option value="bags">Bags</option>
+<option value="baggy-jeans">Baggy Jeans</option><option value="bags">Bags</option>
+<option value="caps">Caps</option><option value="crop-tees">Crop Tees</option>
+<option value="cuban-shirts">Cuban Shirts</option><option value="football-jerseys">Football Jerseys</option>
+<option value="hoodies">Hoodies</option><option value="jorts">Jorts</option>
+<option value="pants">Pants</option><option value="shoes">Shoes</option>
+<option value="sweatpants">Sweatpants</option><option value="t-shirts">T-Shirts</option>
+<option value="accessories">Accessories</option>
 </select>
 <input id="pcolors" placeholder="Colors in photo order: White, Black">
 <input id="psizes" placeholder="Sizes: S, M, L, XL">
@@ -158,7 +175,7 @@ footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-d
 <button class="gold" id="cancelBtn" style="background:#777;display:none" onclick="resetForm()">CANCEL EDIT</button>
 <button class="gold" style="background:#111" onclick="logout()">LOGOUT</button>
 <h3 style="margin-top:24px">Uploaded Products</h3><div id="adminList"></div>
-</div></div>
+</div></div></div>
 <nav><button class="icon" onclick="menu()">☰</button><div class="logo" onclick="filterCat('all','Shop All')">QUARTZ DRIP</div>
 <button class="icon" onclick="openCart()">🛒<span class="badge" id="badge">0</span></button></nav>
 <div class="search">🔍<input id="search" placeholder="What are you looking for?" onkeyup="find()"></div>
@@ -173,7 +190,7 @@ footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-d
 <div class="chip" onclick="filterCat('accessories','Accessories')"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><br>Accessories</div></div>
 <div class="ads">
 <div class="ad show"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><div><p>🔥 SALE</p><h3>UP TO 30% OFF HOODIES</h3><a onclick="filterCat('hoodies','Hoodies')">Shop Now</a></div></div>
-<div class="ad"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><div><p>NEW DROP</p><h3>TIMBERLAND BLACK KSh 4,500</h3><a onclick="filterCat('shoes','Shoes')">Shop Now</a></div></div>
+<div class="ad"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><div><p>NEW DROP</p><h3>NEW SHOES IN STOCK</h3><a onclick="filterCat('shoes','Shoes')">Shop Now</a></div></div>
 <div class="ad"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><div><p>ACCESSORIES</p><h3>CAPS FROM KSh 800</h3><a onclick="filterCat('caps','Caps')">Shop Now</a></div></div>
 </div><div class="dots">● ● ●</div>
 <section><div class="head"><h2>Shop By Category</h2><b onclick="filterCat('all','Shop All')" style="cursor:pointer">View All →</b></div><div class="cats">
@@ -184,13 +201,7 @@ footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-d
 <div class="cat" onclick="filterCat('accessories','Accessories')"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><span>ACCESSORIES</span></div></div></section>
 <section id="shop"><div class="head"><h2 id="shopTitle">Shop All</h2></div>
 <div class="tools"><b>☰ Filter</b><select onchange="sort(this.value)"><option value="">Sort by</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
-<div class="grid" id="grid">
-<div class="card" data-cat="hoodies" data-price="2500" data-name="supreme hoodie black" data-colors="Black" data-sizes="M,L,XL"><span class="off">-22%</span><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><button class="cart">🛒</button><h3>Supreme Hoodie Black</h3><div class="price">KSh 2,500<span class="old">KSh 3,200</span></div></div>
-<div class="card" data-cat="t-shirts crop-tees" data-price="1200" data-name="supreme tee tshirt white" data-colors="White" data-sizes="S,M,L,XL,XXL"><span class="off">-25%</span><img src="c63539c2b8601c2ce65e003ef7641542.jpg"><button class="cart">🛒</button><h3>Supreme Tee White</h3><div class="price">KSh 1,200<span class="old">KSh 1,600</span></div></div>
-<div class="card" data-cat="shoes" data-price="4500" data-name="timberland shoes black boots" data-colors="Black" data-sizes="38,39,40,41,42,43,44,45"><span class="off">-18%</span><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><button class="cart">🛒</button><h3>Timberland Black</h3><div class="price">KSh 4,500<span class="old">KSh 5,500</span></div></div>
-<div class="card" data-cat="caps accessories" data-price="800" data-name="caps ny la accessories" data-colors="Blue,Red,Green" data-sizes=""><span class="off">-33%</span><img src="d29540c593f7400bc6debc34feef9d52.jpg"><button class="cart">🛒</button><h3>NY / LA Caps</h3><div class="price">KSh 800<span class="old">KSh 1,200</span></div></div>
-<div class="card" data-cat="baggy-jeans pants" data-price="1800" data-name="baggy pants jeans grey" data-colors="Grey" data-sizes="28,29,30,31,32,33,34,35,36"><span class="off">-25%</span><img src="e510fb91741a211f856f23ac89d3dc48.jpg"><button class="cart">🛒</button><h3>Baggy Pants Grey</h3><div class="price">KSh 1,800<span class="old">KSh 2,400</span></div></div>
-</div><div id="empty">No items here yet. New drop coming soon 🔥</div></section>
+<div class="grid" id="grid"></div><div id="empty">No items here yet. New drop coming soon 🔥</div></section>
 <div class="banner"><img src="a3e7b7c0025ad2d0fe7048ab90e60a39.jpg"><div><div class="small">QUARTZ DRIP</div><h2 style="margin-top:15px">More Than<br>Just Clothes.</h2><p>It's confidence. It's identity. It's how you move. Join the movement and wear your story.</p><a class="btn" style="background:#fff;color:#111" onclick="filterCat('all','Shop All')">EXPLORE →</a></div></div>
 <footer>
 <div><h4>Visit Us</h4><p>📍 Mombasa, Kenya</p><p>Open Mon - Sun</p></div>
@@ -201,6 +212,9 @@ footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-d
 <script>
 const db=supabase.createClient("https://szoptbswerfbdxxuajmk.supabase.co","sb_publishable_TWMp0K0DciVTa8mqgbAwlA_N4afXana");
 let cart=[],dbProducts=[],editingId=null,editingImages=[];
+function track(event){if(location.hash=='#admin')return;db.from('analytics').insert({event}).then(()=>{})}
+if(!sessionStorage.getItem('qd_view')){sessionStorage.setItem('qd_view','1');track('view')}
+document.addEventListener('click',()=>track('click'));
 function menu(){drawer.classList.add('open');ov.classList.add('show')}
 function openCart(){cartDrawer.classList.add('open');ov.classList.add('show')}
 function closeAll(){drawer.classList.remove('open');cartDrawer.classList.remove('open');ov.classList.remove('show')}
@@ -217,11 +231,7 @@ let i=Math.round(slides.scrollLeft/slides.clientWidth);
 if(i==card.dataset.slide)return;card.dataset.slide=i;
 card.querySelectorAll('.slideDots i').forEach((d,x)=>d.classList.toggle('on',x==i));
 let color=card._colors[i],box=card.querySelector('.colorOpts');
-if(color&&box){
-box.dataset.value=color;
-box.querySelector('.optHead span').textContent='COLOR: '+color+' ▾';
-box.querySelectorAll('.opt').forEach((b,x)=>b.classList.toggle('sel',x==i));
-}
+if(color&&box){box.dataset.value=color;box.querySelector('.optHead span').textContent='COLOR: '+color+' ▾';box.querySelectorAll('.opt').forEach((b,x)=>b.classList.toggle('sel',x==i))}
 });
 }
 function moveSlide(btn,dir){
@@ -244,10 +254,7 @@ opts.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
 box.dataset.value=btn.textContent;
 box.querySelector('.optHead span').textContent=box.dataset.label+': '+btn.textContent+' ▾';
 box.classList.remove('open');
-if(box.classList.contains('colorOpts')){
-let slides=card.querySelector('.slides');
-if(slides&&slides.children[index])slides.scrollTo({left:index*slides.clientWidth,behavior:'smooth'});
-}
+if(box.classList.contains('colorOpts')){let slides=card.querySelector('.slides');if(slides&&slides.children[index])slides.scrollTo({left:index*slides.clientWidth,behavior:'smooth'})}
 }
 function add(btn,name,price){
 let card=btn.parentElement;
@@ -260,14 +267,6 @@ let imgs=card.querySelectorAll('.slides img');
 let img=imgs[+card.dataset.slide||0].src;
 let x=cart.find(i=>i.name==full);x?x.qty++:cart.push({name:full,price,img,qty:1});render();openCart();
 }
-document.querySelectorAll('#grid .card').forEach(card=>{
-let img=card.querySelector('img'),src=img.src;
-img.outerHTML=sliderHTML([src]);
-setupSlider(card,card.dataset.colors);
-addOptions(card,card.dataset.colors,card.dataset.sizes);
-let name=card.querySelector('h3').textContent,price=+card.dataset.price;
-card.querySelector('.cart').onclick=e=>add(e.target,name,price);
-});
 function change(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);render()}
 function removeItem(i){cart.splice(i,1);render()}
 function money(n){return 'KSh '+Number(n).toLocaleString()}
@@ -279,11 +278,13 @@ let html=cart.length?cart.map((i,x)=>`<div class="citem"><img src="${i.img}"><di
 cartItems.innerHTML=html;orderItems.innerHTML=html;
 }
 function openCheckout(){if(!cart.length)return alert('Add items first bro');closeAll();render();checkout.classList.add('show')}
-function placeOrder(){
+async function placeOrder(){
 if(!cname.value||!cphone.value)return alert('Fill name and phone');
 let del=document.querySelector('input[name=del]:checked').value;
+let total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+await db.from('orders').insert({name:cname.value,phone:cphone.value,email:cemail.value,delivery:del,items:cart.map(i=>({name:i.name,price:i.price,qty:i.qty})),total});
 let lines=cart.map(i=>`- ${i.name} x${i.qty} = ${money(i.price*i.qty)}`).join('\n');
-let msg=`Hi Quartz Drip, new order:\n${lines}\nTotal: ${document.getElementById('total').textContent}\nName: ${cname.value}\nPhone: ${cphone.value}\nEmail: ${cemail.value}\n${del}`;
+let msg=`Hi Quartz Drip, new order:\n${lines}\nTotal: ${money(total)}\nName: ${cname.value}\nPhone: ${cphone.value}\nEmail: ${cemail.value}\n${del}`;
 location.href='https://wa.me/254720988228?text='+encodeURIComponent(msg);
 }
 function find(){let q=search.value.toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(c=>{let ok=c.dataset.name.includes(q);c.style.display=ok?'block':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
@@ -299,8 +300,7 @@ else psizes.value='S,M,L,XL,XXL';
 async function loadProducts(){
 let {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
 if(error){console.log(error.message);return}
-dbProducts=data;
-document.querySelectorAll('.dbcard').forEach(x=>x.remove());
+dbProducts=data;grid.innerHTML='';
 [...data].reverse().forEach(p=>{
 let images=(p.image_urls&&p.image_urls.length)?p.image_urls:[p.image_url];
 let off=p.old_price?Math.round((1-p.price/p.old_price)*100):0;
@@ -314,10 +314,26 @@ grid.prepend(d);
 });
 adminList.innerHTML=data.map(p=>`<div class="arow"><img src="${p.image_url}"><div><b>${p.name}</b><br>${money(p.price)}<br><small>${(p.image_urls||[p.image_url]).length} photo(s)</small></div><button class="edit" onclick="editProduct(${p.id})">Edit</button><button class="del" onclick="deleteProduct(${p.id})">Delete</button></div>`).join('')||'<p>No uploads yet</p>';
 }
+async function loadDashboard(){
+let a=await db.from('analytics').select('event,created_at');
+if(!a.error){
+let today=new Date().toDateString();
+visitsTotal.textContent=a.data.filter(x=>x.event=='view').length;
+visitsToday.textContent=a.data.filter(x=>x.event=='view'&&new Date(x.created_at).toDateString()==today).length;
+clicksTotal.textContent=a.data.filter(x=>x.event=='click').length;
+}
+let o=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(50);
+if(!o.error){
+ordersTotal.textContent=o.data.length;
+ordersList.innerHTML=o.data.length?o.data.map(x=>`<div class="order"><span class="status ${x.status=='Done'?'done':''}">${x.status}</span> <b>${x.name}</b><br>📞 ${x.phone}<br>${(x.items||[]).map(i=>`- ${i.name} x${i.qty}`).join('<br>')}<br><b>${money(x.total)}</b> · ${x.delivery}<br><small>${new Date(x.created_at).toLocaleString()}</small>${x.status!='Done'?`<br><button class="doneBtn" onclick="markDone(${x.id})">MARK DONE ✓</button>`:''}</div>`).join(''):'<p>No orders yet</p>';
+}
+}
+async function markDone(id){await db.from('orders').update({status:'Done'}).eq('id',id);loadDashboard()}
 async function checkUser(){
 let {data}=await db.auth.getSession();
 loginBox.style.display=data.session?'none':'block';
 uploadBox.style.display=data.session?'block':'none';
+if(data.session)loadDashboard();
 }
 async function login(){
 let {error}=await db.auth.signInWithPassword({email:aemail.value,password:apass.value});
