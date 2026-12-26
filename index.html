@@ -5,40 +5,75 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#fff;color:#111}
-.top{background:#111;color:#fff;text-align:center;padding:9px;font-size:12px;letter-spacing:2px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5%}
-.logo{font-size:24px;font-weight:900;letter-spacing:2px}
-.links{font-size:13px;font-weight:700}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;position:sticky;top:0;background:#fff;z-index:50;border-bottom:1px solid #eee}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.icon{font-size:24px;cursor:pointer;background:none;border:0}
+.search{margin:14px 5%;display:flex;border:1px solid #ddd;border-radius:30px;padding:12px 18px;gap:10px}
+.search input{border:0;outline:0;width:100%;font-size:15px}
+.drawer{position:fixed;left:-320px;top:0;width:300px;height:100%;background:#fff;z-index:100;transition:.3s;overflow:auto;padding:22px;box-shadow:5px 0 20px rgba(0,0,0,.2)}
+.drawer.open{left:0}.drawer h3{font-size:24px;margin-bottom:18px}
+.drawer a{display:block;color:#111;text-decoration:none;padding:13px 0;border-bottom:1px solid #eee;font-size:17px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}.overlay.show{display:block}
 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
-.hero-text{padding:70px 8%;display:flex;flex-direction:column;justify-content:center}
+.hero-text{padding:60px 8%;display:flex;flex-direction:column;justify-content:center}
 .small{letter-spacing:4px;font-size:12px;color:#777}
-h1{font-size:64px;line-height:.95;margin:18px 0}
-.hero p{color:#555;line-height:1.6;max-width:420px}
+h1{font-size:60px;line-height:.95;margin:18px 0}.hero p{color:#555;line-height:1.6}
 .btn{display:inline-block;background:#111;color:#fff;padding:15px 28px;text-decoration:none;font-weight:800;margin-top:25px;width:max-content}
 .hero img{width:100%;height:100%;object-fit:cover}
-section{padding:55px 5%}
-.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
-h2{font-size:34px}
-.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.cat{position:relative;height:260px;overflow:hidden;background:#eee}
-.cat img,.card img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;gap:22px;overflow-x:auto;padding:22px 5%}
+.chip{text-align:center;min-width:78px;font-size:13px;font-weight:700}
+.chip img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #111}
+.ads{margin:10px 5%;position:relative;height:220px;border-radius:18px;overflow:hidden;background:#111}
+.ad{position:absolute;inset:0;opacity:0;transition:.6s}.ad.show{opacity:1}
+.ad img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.ad div{position:absolute;left:22px;bottom:22px;color:#fff}
+.ad h3{font-size:30px}.ad p{font-weight:700}
+.ad a{display:inline-block;background:#fff;color:#111;padding:9px 16px;border-radius:20px;text-decoration:none;font-weight:900;margin-top:10px}
+.dots{text-align:center;padding:8px;font-size:10px;letter-spacing:4px}
+section{padding:45px 5%}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+h2{font-size:32px}.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{position:relative;height:260px;overflow:hidden}.cat img,.card img{width:100%;height:100%;object-fit:cover}
 .cat span{position:absolute;left:14px;bottom:14px;background:#fff;padding:9px 14px;font-weight:900}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card img{height:300px}
-.card h3{margin:12px 0 5px;font-size:16px}
-.price{font-weight:900}.old{color:#999;text-decoration:line-through;font-weight:400;margin-left:6px}
+.tools{display:flex;justify-content:space-between;margin-bottom:18px}.tools select{padding:10px;border:1px solid #ddd;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{position:relative}.card img{height:300px}
+.cart{position:absolute;right:10px;bottom:92px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:19px;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
+.card h3{margin:12px 0 5px;font-size:16px}.price{font-weight:900}
+.old{color:#999;text-decoration:line-through;font-weight:400;margin-left:6px}
 .colors{color:#666;font-size:13px;margin-top:5px}
 .banner{display:grid;grid-template-columns:1fr 1fr;background:#111;color:#fff}
-.banner img{width:100%;height:420px;object-fit:cover}
-.banner div{padding:60px 8%}.banner p{color:#ccc;line-height:1.7;margin-top:15px}
-footer{padding:35px 5%;display:flex;justify-content:space-between;border-top:1px solid #ddd;font-size:13px}
-.wa{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;text-decoration:none;font-weight:900}
-@media(max-width:800px){.links{display:none}h1{font-size:44px}.hero,.banner{grid-template-columns:1fr}.hero img{height:420px}.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.card img{height:220px}}
+.banner img{width:100%;height:420px;object-fit:cover}.banner div{padding:55px 8%}
+.banner p{color:#ccc;line-height:1.7;margin-top:15px}
+footer{background:#0a0a0a;color:#fff;padding:45px 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{margin-bottom:16px}footer p,footer a{color:#ccc;line-height:1.9;text-decoration:none;display:block;font-size:14px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25D366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:99;border:0;cursor:pointer}
+.wa img{width:34px;height:34px}
+.chat{display:none;position:fixed;right:18px;bottom:90px;width:300px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:99;overflow:hidden}
+.chat.show{display:block}.chat-top{background:#075E54;color:#fff;padding:18px;font-weight:900}
+.chat-body{padding:18px;color:#444;line-height:1.5}
+.chat a{display:block;margin:0 18px 18px;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:900}
+@media(max-width:800px){h1{font-size:44px}.hero,.banner{grid-template-columns:1fr}.hero img{height:420px}.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.card img{height:220px}footer{grid-template-columns:1fr}.ad h3{font-size:23px}}
 </style></head><body>
-
-<nav><div class="logo">QUARTZ DRIP</div><div class="links">HOME &nbsp; SHOP &nbsp; HOODIES &nbsp; SHOES &nbsp; ACCESSORIES</div><div>🛒</div></nav>
+<div class="overlay" id="ov" onclick="menu()"></div>
+<div class="drawer" id="drawer"><button class="icon" style="float:right" onclick="menu()">✕</button><h3>Shop</h3>
+<a href="#shop">Baggy Jeans</a><a href="#shop">Caps</a><a href="#shop">Crop Tees</a><a href="#shop">Cuban Shirts</a><a href="#shop">Football Jerseys</a><a href="#shop">Hoodies</a><a href="#shop">Jorts</a><a href="#shop">Pants</a><a href="#shop">Shoes</a><a href="#shop">Sweatpants</a><a href="#shop">T-Shirts</a><a href="#shop">Accessories</a><a href="#shop">Shop All</a></div>
+<nav><button class="icon" onclick="menu()">☰</button><div class="logo">QUARTZ DRIP</div><div class="icon">🛒</div></nav>
+<div class="search">🔍<input id="search" placeholder="What are you looking for?" onkeyup="find()"></div>
 <div class="hero"><div class="hero-text"><div class="small">NEW COLLECTION</div><h1>BUILT FOR<br>THE STREETS.</h1><p>Premium streetwear, shoes and accessories made to stand out. Clean fits, heavy quality, real drip.</p><a class="btn" href="#shop">SHOP NOW →</a></div>
 <img src="a3e7b7c0025ad2d0fe7048ab90e60a39.jpg"></div>
+<div class="chips">
+<div class="chip"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><br>Hoodies</div>
+<div class="chip"><img src="c63539c2b8601c2ce65e003ef7641542.jpg"><br>T-Shirts</div>
+<div class="chip"><img src="e510fb91741a211f856f23ac89d3dc48.jpg"><br>Pants</div>
+<div class="chip"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><br>Shoes</div>
+<div class="chip"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><br>Caps</div>
+<div class="chip"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><br>Accessories</div>
+</div>
+<!-- ADS PLACE: change pic, text and price here -->
+<div class="ads">
+<div class="ad show"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><div><p>🔥 SALE</p><h3>UP TO 30% OFF HOODIES</h3><a href="#shop">Shop Now</a></div></div>
+<div class="ad"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><div><p>NEW DROP</p><h3>TIMBERLAND BLACK KSh 4,500</h3><a href="#shop">Shop Now</a></div></div>
+<div class="ad"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><div><p>ACCESSORIES</p><h3>CAPS FROM KSh 800</h3><a href="#shop">Shop Now</a></div></div>
+</div><div class="dots">● ● ●</div>
 <section><div class="head"><h2>Shop By Category</h2><b>View All →</b></div><div class="cats">
 <div class="cat"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><span>HOODIES</span></div>
 <div class="cat"><img src="c63539c2b8601c2ce65e003ef7641542.jpg"><span>T-SHIRTS</span></div>
@@ -46,13 +81,28 @@ footer{padding:35px 5%;display:flex;justify-content:space-between;border-top:1px
 <div class="cat"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><span>SHOES</span></div>
 <div class="cat"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><span>ACCESSORIES</span></div>
 </div></section>
-<section id="shop"><div class="head"><h2>Latest Drops 🔥</h2><b>View All →</b></div><div class="grid">
-<div class="card"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><h3>Supreme Hoodie Black</h3><div class="price">KSh 2,500<span class="old">KSh 3,200</span></div><div class="colors">Black • M L XL</div></div>
-<div class="card"><img src="c63539c2b8601c2ce65e003ef7641542.jpg"><h3>Supreme Tee White</h3><div class="price">KSh 1,200<span class="old">KSh 1,600</span></div><div class="colors">White • M L XL</div></div>
-<div class="card"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><h3>Timberland Black</h3><div class="price">KSh 4,500<span class="old">KSh 5,500</span></div><div class="colors">Black • 40-45</div></div>
-<div class="card"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><h3>NY / LA Caps</h3><div class="price">KSh 800<span class="old">KSh 1,200</span></div><div class="colors">Blue • Red • Green</div></div>
+<section id="shop"><div class="head"><h2>Shop All</h2></div>
+<div class="tools"><b>☰ Filter</b><select onchange="sort(this.value)"><option value="">Sort by</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+<div class="grid" id="grid">
+<div class="card" data-price="2500" data-name="supreme hoodie black"><img src="f0c28e6c3b900cd50c57231c1ce9d1ed.jpg"><button class="cart" onclick="order('Supreme Hoodie Black')">🛒</button><h3>Supreme Hoodie Black</h3><div class="price">KSh 2,500<span class="old">KSh 3,200</span></div><div class="colors">Black • M L XL</div></div>
+<div class="card" data-price="1200" data-name="supreme tee tshirt white"><img src="c63539c2b8601c2ce65e003ef7641542.jpg"><button class="cart" onclick="order('Supreme Tee White')">🛒</button><h3>Supreme Tee White</h3><div class="price">KSh 1,200<span class="old">KSh 1,600</span></div><div class="colors">White • M L XL</div></div>
+<div class="card" data-price="4500" data-name="timberland shoes black boots"><img src="23fc8011ccfaa7514892b776a3cb1d77%20(1).jpg"><button class="cart" onclick="order('Timberland Black')">🛒</button><h3>Timberland Black</h3><div class="price">KSh 4,500<span class="old">KSh 5,500</span></div><div class="colors">Black • 40-45</div></div>
+<div class="card" data-price="800" data-name="caps ny la accessories"><img src="d29540c593f7400bc6debc34feef9d52.jpg"><button class="cart" onclick="order('NY / LA Caps')">🛒</button><h3>NY / LA Caps</h3><div class="price">KSh 800<span class="old">KSh 1,200</span></div><div class="colors">Blue • Red • Green</div></div>
+<div class="card" data-price="1800" data-name="baggy pants jeans grey"><img src="e510fb91741a211f856f23ac89d3dc48.jpg"><button class="cart" onclick="order('Baggy Pants Grey')">🛒</button><h3>Baggy Pants Grey</h3><div class="price">KSh 1,800<span class="old">KSh 2,400</span></div><div class="colors">Grey • 30-36</div></div>
 </div></section>
 <div class="banner"><img src="a3e7b7c0025ad2d0fe7048ab90e60a39.jpg"><div><div class="small">QUARTZ DRIP</div><h2 style="margin-top:15px">More Than<br>Just Clothes.</h2><p>It's confidence. It's identity. It's how you move. Join the movement and wear your story.</p><a class="btn" style="background:#fff;color:#111" href="#shop">EXPLORE →</a></div></div>
-<footer><b>QUARTZ DRIP</b><span>Mombasa, Kenya • WhatsApp to Order</span></footer>
-<a class="wa" href="https://wa.me/">WhatsApp Order</a>
+<footer>
+<div><h4>Visit Us</h4><p>📍 Mombasa, Kenya</p><p>Open Mon - Sun</p></div>
+<div><h4>Get In Touch</h4><a href="https://wa.me/254720988228">WhatsApp: 0720 988 228</a><a href="https://instagram.com/ivan.quartz">Instagram: @ivan.quartz</a></div>
+<div><h4>Customer Care</h4><p>Delivery Info</p><p>Returns & Exchange</p><p>Size Guide</p><p>© Quartz Drip</p></div>
+</footer>
+<div class="chat" id="chat"><div class="chat-top">QUARTZ DRIP</div><div class="chat-body"><b>How can we help?</b><br>Chat with us on WhatsApp for orders, sizes and delivery.</div><a href="https://wa.me/254720988228?text=Hi%20Quartz%20Drip,%20I%20need%20help">Continue on WhatsApp</a></div>
+<button class="wa" onclick="document.getElementById('chat').classList.toggle('show')"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></button>
+<script>
+function menu(){drawer.classList.toggle('open');ov.classList.toggle('show')}
+function order(x){location.href='https://wa.me/254720988228?text='+encodeURIComponent('Hi Quartz Drip, I want to order '+x)}
+function find(){let q=search.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(q)?'block':'none')}
+function sort(v){let g=document.getElementById('grid'),c=[...g.children];c.sort((a,b)=>v=='low'?a.dataset.price-b.dataset.price:b.dataset.price-a.dataset.price);c.forEach(x=>g.appendChild(x))}
+let ai=0;setInterval(()=>{let a=document.querySelectorAll('.ad');a[ai].classList.remove('show');ai=(ai+1)%a.length;a[ai].classList.add('show')},3000);
+</script>
 </body></html>
