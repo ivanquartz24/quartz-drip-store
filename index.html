@@ -49,14 +49,20 @@ h2{font-size:32px}.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14p
 .cat{position:relative;height:260px;overflow:hidden;cursor:pointer}.cat img,.card img{width:100%;height:100%;object-fit:cover}
 .cat span{position:absolute;left:14px;bottom:14px;background:#fff;padding:9px 14px;font-weight:900}
 .tools{display:flex;justify-content:space-between;margin-bottom:18px}.tools select{padding:10px;border:1px solid #ddd;border-radius:8px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{position:relative}.card img{height:300px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}.card{position:relative}.card img{height:300px}
 .cart{position:absolute;right:10px;top:10px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:19px;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
 .off{position:absolute;left:10px;top:10px;background:#e60023;color:#fff;padding:6px 9px;border-radius:6px;font-weight:900;font-size:13px}
 .card h3{margin:12px 0 5px;font-size:16px}.price{font-weight:900}
 .old{color:#999;text-decoration:line-through;font-weight:400;margin-left:6px}
 .colors{color:#666;font-size:13px;margin-top:5px}
-.opts{margin-top:9px}.opts b{font-size:12px;letter-spacing:1px}
-.opt{border:1px solid #ccc;background:#fff;padding:7px 10px;border-radius:20px;margin:5px 5px 0 0;font-weight:800;cursor:pointer;font-size:13px}
+.opts{margin-top:8px;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden}
+.optHead{width:100%;background:#fff;border:0;padding:11px 12px;display:flex;justify-content:space-between;font-weight:900;font-size:13px;letter-spacing:1px;cursor:pointer;text-align:left}
+.optHead span{color:#c9a227}
+.optPanel{display:none;padding:0 10px 10px}
+.opts.open .optPanel{display:block}
+.opts.open .arrow{transform:rotate(180deg)}
+.arrow{transition:.2s}
+.opt{border:1px solid #ccc;background:#fff;padding:8px 11px;border-radius:20px;margin:6px 5px 0 0;font-weight:800;cursor:pointer;font-size:13px}
 .opt.sel{background:#111;color:#fff;border-color:#111}
 #empty{display:none;text-align:center;padding:40px;color:#777;font-weight:700}
 .banner{display:grid;grid-template-columns:1fr 1fr;background:#111;color:#fff}
@@ -188,19 +194,28 @@ function openCart(){cartDrawer.classList.add('open');ov.classList.add('show')}
 function closeAll(){drawer.classList.remove('open');cartDrawer.classList.remove('open');ov.classList.remove('show')}
 function filterCat(cat,title){closeAll();shopTitle.textContent=title;search.value='';let shown=0;document.querySelectorAll('.card').forEach(c=>{let ok=cat=='all'||c.dataset.cat.split(' ').includes(cat);c.style.display=ok?'block':'none';if(ok)shown++});empty.style.display=shown?'none':'block';document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
 function splitOpts(v){return (v||'').split(',').map(x=>x.trim()).filter(Boolean)}
-function addOptions(card,colors,sizes){
-let cs=splitOpts(colors),ss=splitOpts(sizes);
-if(cs.length){let d=document.createElement('div');d.className='opts colorOpts';d.innerHTML='<b>COLOR</b><br>'+cs.map(c=>`<button class="opt" onclick="pick(this)">${c}</button>`).join('');card.appendChild(d)}
-if(ss.length){let d=document.createElement('div');d.className='opts sizeOpts';d.innerHTML='<b>SIZE</b><br>'+ss.map(s=>`<button class="opt" onclick="pick(this)">${s}</button>`).join('');card.appendChild(d)}
+function makeDropdown(card,label,cls,values){
+let list=splitOpts(values);if(!list.length)return;
+let d=document.createElement('div');d.className='opts '+cls;d.dataset.value='';
+d.innerHTML=`<button class="optHead" onclick="toggleOpts(this)"><span>${label} ▾</span><span class="arrow">▾</span></button><div class="optPanel">${list.map(v=>`<button class="opt" onclick="pick(this)">${v}</button>`).join('')}</div>`;
+d.dataset.label=label;card.appendChild(d);
 }
-function pick(btn){btn.parentElement.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function addOptions(card,colors,sizes){makeDropdown(card,'COLOR','colorOpts',colors);makeDropdown(card,'SIZE','sizeOpts',sizes)}
+function toggleOpts(btn){btn.parentElement.classList.toggle('open')}
+function pick(btn){
+let box=btn.closest('.opts');
+box.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+btn.classList.add('sel');box.dataset.value=btn.textContent;
+box.querySelector('.optHead span').textContent=box.dataset.label+': '+btn.textContent+' ▾';
+box.classList.remove('open');
+}
 function add(btn,name,price){
 let card=btn.parentElement;
 let cg=card.querySelector('.colorOpts'),sg=card.querySelector('.sizeOpts');
-let color=cg?cg.querySelector('.sel'):null,size=sg?sg.querySelector('.sel'):null;
-if(cg&&!color)return alert('Pick a color first');
-if(sg&&!size)return alert('Pick a size first');
-let full=name+(color?' - '+color.textContent:'')+(size?' - Size '+size.textContent:'');
+let color=cg?cg.dataset.value:'',size=sg?sg.dataset.value:'';
+if(cg&&!color){cg.classList.add('open');return alert('Pick a color first')}
+if(sg&&!size){sg.classList.add('open');return alert('Pick a size first')}
+let full=name+(color?' - '+color:'')+(size?' - Size '+size:'');
 let img=card.querySelector('img').src;
 let x=cart.find(i=>i.name==full);x?x.qty++:cart.push({name:full,price,img,qty:1});render();openCart();
 }
