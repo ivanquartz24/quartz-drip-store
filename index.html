@@ -385,5 +385,29 @@ await db.from('products').delete().eq('id',id);loadProducts();
 }
 if(location.hash=='#admin')admin.classList.add('show');
 autoSizes();checkUser();loadProducts();
+  let cs=document.createElement('style');
+cs.textContent='.cslider{width:80px;height:90px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;flex-shrink:0}.cslider::-webkit-scrollbar{display:none}.cslider img{width:80px;height:90px;flex:0 0 80px;object-fit:cover;scroll-snap-align:start}';
+document.head.appendChild(cs);
+function add(btn,name,price){
+let card=btn.parentElement;
+let cg=card.querySelector('.colorOpts'),sg=card.querySelector('.sizeOpts');
+let color=cg?cg.dataset.value:'',size=sg?sg.dataset.value:'';
+if(cg&&!color){cg.classList.add('open');return alert('Pick a color first')}
+if(sg&&!size){sg.classList.add('open');return alert('Pick a size first')}
+let full=name+(color?' - '+color:'')+(size?' - Size '+size:'');
+let imgs=[...card.querySelectorAll('.slides img')].map(i=>i.src);
+let idx=+card.dataset.slide||0;
+let x=cart.find(i=>i.name==full);
+x?x.qty++:cart.push({name:full,price,img:imgs[idx],imgs,idx,qty:1});
+render();openCart();
+requestAnimationFrame(()=>{document.querySelectorAll('.cslider').forEach((s,i)=>{if(cart[i])s.scrollLeft=(cart[i].idx||0)*80})});
+}
+function render(){
+badge.textContent=cart.reduce((s,i)=>s+i.qty,0);
+let total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+subtotal.textContent=money(total);document.getElementById('total').textContent=money(total);
+let html=cart.length?cart.map((i,x)=>`<div class="citem"><div class="cslider">${(i.imgs||[i.img]).map(u=>`<img src="${u}">`).join('')}</div><div style="flex:1"><b>${i.name}</b><br>${money(i.price)}<br><span class="qty"><button onclick="change(${x},-1)">-</button><span>${i.qty}</span><button onclick="change(${x},1)">+</button></span></div><button class="icon" onclick="removeItem(${x})">✕</button></div>`).join(''):'<p style="padding:20px 0;color:#777">Cart is empty. Click 🛒 on items you want.</p>';
+cartItems.innerHTML=html;orderItems.innerHTML=html;
+}
 </script>
 </body></html>
