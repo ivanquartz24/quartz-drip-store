@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quartz Drip Store</title>
+<style>
+body{font-family:Arial;margin:0;background:#0b1220;color:#fff}
+header{padding:20px;text-align:center;background:#111827}
+.sub{color:#94a3b8}.grid{display:grid;grid-template-columns:1fr;gap:14px;padding:14px}
+.card{background:#111827;border-radius:16px;padding:18px}
+.emoji{font-size:64px;text-align:center}
+.price{color:#22c55e;font-size:22px;font-weight:bold}
+.colors,.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button{padding:10px 13px;border:2px solid #334155;border-radius:20px;background:#1f2937;color:#fff}
+button.sel{border-color:#f59e0b;background:#f59e0b;color:#000;font-weight:bold}
+.status{font-weight:bold;min-height:22px}
+.ok{color:#22c55e}.no{color:#ef4444}
+.order{display:block;text-align:center;background:#22c55e;color:#000;font-weight:bold;padding:13px;border-radius:11px;text-decoration:none}
+.order.off{background:#475569;pointer-events:none}
+</style></head><body>
+<header><h1>Quartz Drip Store</h1>
+<p class="sub">Sneakers • Clothes • Accessories<br>Delivery in Mombasa</p></header>
+<div class="grid" id="grid"></div>
+<script>
+const phone="254700000000";
+const products=[
+{name:"Nike Air Force 1",emoji:"👟",price:2000,sizes:[38,39,40,41,42,43,44,45],colors:{White:true,Black:true,Red:false,Blue:false}},
+{name:"Timberland",emoji:"🥾",price:4500,sizes:[40,41,42,43,44,45,46],colors:{Blue:true,Red:true,Brown:true,Black:true,White:true,Green:false}}
+];
+let chosen=products.map(p=>({color:Object.keys(p.colors).find(c=>p.colors[c]),size:p.sizes[0]}));
+function draw(){
+ document.getElementById("grid").innerHTML=products.map((p,i)=>{
+  let c=chosen[i].color,s=chosen[i].size,avail=p.colors[c];
+  let msg=encodeURIComponent(`Hi Quartz Drip, I want ${p.name}, Color: ${c}, Size: ${s}, KES ${p.price}`);
+  return `<div class="card"><div class="emoji">${p.emoji}</div><h2>${p.name}</h2><p class="price">KES ${p.price.toLocaleString()}</p><b>Choose color:</b><div class="colors">${Object.keys(p.colors).map(col=>`<button class="${col==c?'sel':''}" onclick="pickColor(${i},'${col}')">${col}</button>`).join("")}</div><p class="status ${avail?'ok':'no'}">${avail?'✅ '+c+' Available':'❌ '+c+' Not Available'}</p><b>Choose size:</b><div class="sizes">${p.sizes.map(sz=>`<button class="${sz==s?'sel':''}" onclick="pickSize(${i},${sz})">${sz}</button>`).join("")}</div><a class="order ${avail?'':'off'}" target="_blank" href="https://wa.me/${phone}?text=${msg}">${avail?'Order on WhatsApp':'Not Available'}</a></div>`;
+ }).join("");
+}
+function pickColor(i,c){chosen[i].color=c;draw();}
+function pickSize(i,s){chosen[i].size=s;draw();}
+draw();
+</script></body></html>
